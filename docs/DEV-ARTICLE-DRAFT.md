@@ -3,6 +3,9 @@ title: "18/40 to 39/40: Debugging an AI Opportunity Agent with Sentry Traces"
 published: false
 tags: devchallenge, sentrychallenge
 ---
+> SUPERSEDED — do not publish this draft. The publication-ready version is
+> `DEV-ARTICLE-FINAL-DRAFT.md` in this folder.
+
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02)*
 
 ## What I Built
@@ -68,7 +71,8 @@ Inject the current date into the system prompt at call time, and state the
 verdict policy explicitly: NO-GO only for hard fails (expired, Indonesia
 excluded, AI banned, pay-to-unlock fees); HOLD for warnings and unknowns;
 GO criteria spelled out, including "worldwide evidences eligibility" and
-"a named payout currency evidences payout".
+"a named payout currency evidences only the stated currency" — currency
+alone does not establish a payment method or payout accessibility.
 
 After: **39/40** (known 19/20, extra 10/10, unseen 10/10), same 0 error
 rate, p50 latency slightly better at 1431ms. The tradeoff is visible in
@@ -108,9 +112,10 @@ final-validation-demo or llm-real trace ffd876c65fb64260b8c91b66e83596c3.]
 
 ## Bonus
 - **Wasted tokens:** duplicate URLs hit an in-memory source cache
-  (1 fetch + 1 cache hit in the experiment), so identical official pages
-  are never re-fetched or re-tokenized. The prompt-length tradeoff above
-  is the other side of the same ledger.
+  (1 fetch + 1 cache hit in the experiment), so the identical official page
+  was not re-fetched. No token saving from the cache was measured, so none
+  is claimed. The prompt-length tradeoff above is the other side of the
+  same ledger.
 - **Broken tool calls:** fetch retries are bounded (max 2, backoff) and
   surface as error spans with `error.type` instead of silent loops; the
   agent loop itself is capped at 4 steps.
