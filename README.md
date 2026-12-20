@@ -18,7 +18,10 @@ plus an attribute scrubber).
 npm install
 GEMINI_API_KEY=<free AI Studio key> SENTRY_DSN=<your free Sentry DSN> npm start
 npm test                                       # unit tests
-npm run experiment                             # 20-scenario evaluation
+npm run experiment                             # legacy regex baseline (20 scenarios)
+# Final validation (real Gemini, 40 scenarios):
+GEMINI_API_KEY=<redacted> SENTRY_DSN=<redacted> \
+  SENTRY_ENVIRONMENT=final-validation-after node experiments/run-final.js after
 ```
 Without `SENTRY_DSN` the app still runs and logs the same trace structure
 locally; with it, traces appear in Sentry Dashboards → AI Agents.
@@ -27,5 +30,8 @@ locally; with it, traces appear in Sentry Dashboards → AI Agents.
 - Reasoning is a real Gemini model (free tier). An earlier version used a
   local rule engine with estimated tokens; the honest audit and fix are in
   docs/AUDIT-LLM.md. The rule engine remains only as experiment baseline.
-- Experiment: 20 scenarios, accuracy improved 16/20 → 20/20 after fixing
-  bugs the traces exposed (see docs/EXPERIMENT.md).
+- Legacy regex baseline: 20 scenarios, 16/20 → 20/20 (estimated tokens,
+  baseline only). Final validation on real Gemini: 40 scenarios,
+  18/40 → 39/40 after date-injection + explicit verdict-policy fixes;
+  latency p50 1431ms / p95 2067ms, provider tokens 19250/5962, 0 errors
+  (see docs/EXPERIMENT.md and docs/FINAL-VALIDATION.md).

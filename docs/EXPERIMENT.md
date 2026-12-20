@@ -31,3 +31,36 @@ fetch tool call, provider tokens 2467/251, verdict GO, trace
 ffd876c65fb64260b8c91b66e83596c3. Three listing cases: NO-GO, NO-GO, GO.
 Data: experiments/results-llm.json. Earlier baseline/fixed numbers above
 were the legacy rule engine with estimated tokens, kept as baseline only.
+
+## Final validation — real Gemini, 40 scenarios (2026-12-20)
+Separate from the legacy regex experiment above. All numbers below are real
+Gemini (gemini-flash-lite-latest, free tier) calls with provider-reported
+tokens, traced to Sentry. Data: experiments/results-final-before.json and
+experiments/results-final-after.json; runner: experiments/run-final.js.
+Sets: 20 known + 10 extra + 10 unseen (scenarios-unseen.json).
+
+Before (environment=final-validation-before): 18/40 correct (45%).
+Known 7/20, extra 4/10, unseen 7/10. Latency p50 1485ms, p95 1945ms.
+Tokens 10970 in / 6038 out. Errors 0/40. Flush ok.
+What the traces/misses showed:
+1. The model did not know today's date: an expired 2026-12-18 listing got GO
+   (trace 12bafd5e55974af39ca6e732667877cc), expired-yesterday ISO got GO
+   (c8bb28caa065479f95c534c43bb9c75b).
+2. Verdict policy was ambiguous: warnings (deposit, KYC, credits, trial,
+   entry fee, paused) collapsed to NO-GO, while clean listings with
+   "worldwide" + named payout rail still got HOLD.
+3. Ranking competition got GO (6cad8d18d3c44e6ab175c4c6a37658d6).
+Fix: inject the current date into the system prompt at call time and state
+the verdict policy explicitly (NO-GO hard fails only; HOLD for warnings/
+unknowns; GO criteria including worldwide = eligibility evidenced).
+
+After (environment=final-validation-after): 39/40 correct (97.5%).
+Known 19/20, extra 10/10, unseen 10/10. Latency p50 1431ms, p95 2067ms,
+min 1071ms, max 2192ms. Tokens 19250 in / 5962 out. Errors 0/40. Flush ok.
+Tradeoff, stated honestly: input tokens rose ~75% (10970 -> 19250) because
+the explicit policy prompt is longer; output tokens were flat. That is the
+wasted-token cost of the fix, visible in the traces.
+Remaining miss (not hidden): "Ranking competition" (top-3 winners) still
+returns GO despite the explicit HOLD rule
+(trace 594e5ce799b044b5b82308b8f167f040). No further prompt overfitting was
+done to force a perfect score.

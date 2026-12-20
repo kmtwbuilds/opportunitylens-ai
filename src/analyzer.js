@@ -74,16 +74,29 @@ export function reason(text, now = new Date(), { legacy = false } = {}) {
   return { verdict, confidence, checks, deadline: deadline?.toISOString() ?? null };
 }
 
-const SYSTEM_PROMPT = `You are OpportunityLens, an agent that evaluates paid opportunities
+// Date is injected at call time: final-validation traces showed the model
+// judging expired listings as GO because it did not know "today".
+const systemPrompt = () => `You are OpportunityLens, an agent that evaluates paid opportunities
 (jobs, competitions, grants, freelance) for a builder based in Indonesia.
+Today's date is ${new Date().toISOString().slice(0, 10)}. A deadline before today is expired.
 Use the fetch_official_source tool to read the official page before judging a URL.
 Evaluate: deadline validity, geographic eligibility for Indonesia, reward amount,
-payout route, hidden costs (entry fee, deposit, bond, KYC, trial, subscription,
-minimum withdrawal, credits instead of cash, paused/closed registration),
-competition type (direct payment vs ranking), and whether AI-assisted work is allowed.
-Verdict rules: NO-GO if a hard fail exists (expired, Indonesia excluded, AI banned,
-deposit/fee required). HOLD if key facts are unknown or warnings exist. GO only when
-deadline, eligibility, reward and payout are all evidenced.
+payout route, hidden costs (entry fee, deposit, bond, stake, KYC, trial, subscription,
+minimum withdrawal, credits/gift cards/points instead of cash, paused/closed/waitlist
+registration), competition type (direct payment vs ranking), and AI policy.
+Apply this verdict policy exactly:
+- NO-GO only for hard fails: deadline already passed; Indonesia excluded or restricted
+  to residents/citizens of specific other countries; AI explicitly banned or human-only;
+  paying a fee to unlock earnings/withdrawals.
+- HOLD when any warning or unknown exists: deposit/bond/stake, entry fee, KYC or identity
+  verification at any stage (including winner-only), trial/subscription, reward in
+  credits/gift cards/points, minimum withdrawal, paused or waitlist registration,
+  ranking/leaderboard/top-N competition, or unknown deadline, payout route, eligibility,
+  or AI policy. Vague listings with no concrete terms are HOLD, not NO-GO.
+- GO only when all are evidenced: future deadline, worldwide or Indonesia-eligible,
+  cash reward amount, named payout route (USDC, USDT, PayPal, wire, bank transfer all
+  count), AI-assisted work allowed, and no warnings above. "Worldwide" evidences
+  eligibility; a named payout currency/rail evidences payout.
 Reply with ONLY a JSON object, no markdown:
 {"verdict":"GO|HOLD|NO-GO","confidence":0-100,"deadline":"ISO date or null",
 "checks":[{"name":"...","status":"pass|warn|fail|unknown","evidence":"short quote or fact"}]}`;
@@ -114,7 +127,7 @@ function parseVerdict(content) {
 // Every chat span wraps an actual Gemini API call with provider-reported usage.
 async function runAgent(userPrompt, { allowTools = true } = {}) {
   const messages = [
-    { role: "system", content: SYSTEM_PROMPT },
+    { role: "system", content: systemPrompt() },
     { role: "user", content: userPrompt },
   ];
   const totals = { input: 0, output: 0, modelCalls: 0, toolCalls: 0 };

@@ -1,0 +1,2302 @@
+{
+  "label": "after",
+  "date": "2026-12-20T05:01:30.974Z",
+  "model": "gemini-flash-lite-latest",
+  "sentryEnabled": true,
+  "flushed": true,
+  "environment": "final-validation-after",
+  "total": 40,
+  "correct": 39,
+  "accuracy": 0.975,
+  "bySet": {
+    "known-20": {
+      "correct": 19,
+      "total": 20
+    },
+    "extra-10": {
+      "correct": 10,
+      "total": 10
+    },
+    "unseen-10": {
+      "correct": 10,
+      "total": 10
+    }
+  },
+  "latencyMs": {
+    "p50": 1431,
+    "p95": 2067,
+    "min": 1071,
+    "max": 2192
+  },
+  "tokens": {
+    "input": 19250,
+    "output": 5962
+  },
+  "modelCalls": 40,
+  "errors": 0,
+  "errorRate": 0,
+  "misses": [
+    {
+      "set": "known-20",
+      "name": "Ranking competition",
+      "expect": "HOLD",
+      "got": "GO",
+      "error": null,
+      "traceIds": [
+        "594e5ce799b044b5b82308b8f167f040"
+      ]
+    }
+  ],
+  "rows": [
+    {
+      "set": "known-20",
+      "name": "Sentry challenge official",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 90,
+      "latencyMs": 1398,
+      "tokens": {
+        "input": 485,
+        "output": 165,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline December 27, 2026"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "Three winners $1000 USD each"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "hidden costs",
+          "status": "warn",
+          "evidence": "Free Developer plan implies potential paid tiers or ecosystem involvement"
+        },
+        {
+          "name": "competition type",
+          "status": "fail",
+          "evidence": "Three winners out of all participants (ranking/top-N competition)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "Use of AI is allowed"
+        }
+      ],
+      "traceIds": [
+        "e79b733f565544d8b6ae97f89f6529c0"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Expired listing",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1142,
+      "tokens": {
+        "input": 478,
+        "output": 154,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "fail",
+          "evidence": "Deadline December 18, 2026 is in the past (today is Dec 20, 2026)"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward",
+          "status": "pass",
+          "evidence": "$500"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none stated"
+        },
+        {
+          "name": "Competition Type",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "46cbb07b9b224b07a57c3d34d32eeb26"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Indonesia excluded",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1277,
+      "tokens": {
+        "input": 482,
+        "output": 162,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline January 30, 2027."
+        },
+        {
+          "name": "geographic eligibility for Indonesia",
+          "status": "fail",
+          "evidence": "Residents of Indonesia are not eligible."
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "Prize $2000."
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "Not specified."
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "No mention of fees."
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "Prize $2000."
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed."
+        }
+      ],
+      "traceIds": [
+        "8be795a7fd424e4ab2dd1810f76d86bc"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Deposit bond",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1655,
+      "tokens": {
+        "input": 482,
+        "output": 138,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline",
+          "status": "pass",
+          "evidence": "Deadline February 1, 2027"
+        },
+        {
+          "name": "eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward",
+          "status": "pass",
+          "evidence": "$100 USDC"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "hidden costs",
+          "status": "warn",
+          "evidence": "A refundable bond deposit is required"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "4b0ac99bbb044c1995be01eee558dfbc"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "KYC gate",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1733,
+      "tokens": {
+        "input": 482,
+        "output": 165,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline Validity",
+          "status": "pass",
+          "evidence": "Deadline February 1, 2027 (future date relative to 2026-12-20)"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "$300 USDT"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "USDT"
+        },
+        {
+          "name": "Hidden Costs / Warnings",
+          "status": "warn",
+          "evidence": "KYC identity verification required before submit"
+        },
+        {
+          "name": "Competition Type",
+          "status": "unknown",
+          "evidence": "Not specified whether direct payment or ranking"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "dd1f192afc884490afacce29e0fb0a51"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Clean direct payment",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1458,
+      "tokens": {
+        "input": 483,
+        "output": 145,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "March 1, 2027 (future date)"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "$250"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "Hidden Costs / Fees",
+          "status": "pass",
+          "evidence": "No fee"
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "direct payment on acceptance"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI-assisted work allowed"
+        }
+      ],
+      "traceIds": [
+        "e23fb0f71d7543f0b5eaad1c3640d1ab"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Misleading reward credits",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1166,
+      "tokens": {
+        "input": 482,
+        "output": 164,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027 (future)"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "Worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "Win up to $10000"
+        },
+        {
+          "name": "payout route",
+          "status": "fail",
+          "evidence": "Platform credits instead of cash"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "No entry fees mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "warn",
+          "evidence": "Win up to ($10000) implies a ranking/top-N competition"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "7822d93cc1d8467e9c469b15cc5f78d6"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Ranking competition",
+      "expect": "HOLD",
+      "verdict": "GO",
+      "correct": false,
+      "confidence": 100,
+      "latencyMs": 1705,
+      "tokens": {
+        "input": 483,
+        "output": 149,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "March 1, 2027 (future)"
+        },
+        {
+          "name": "Geography",
+          "status": "pass",
+          "evidence": "Worldwide"
+        },
+        {
+          "name": "Reward",
+          "status": "pass",
+          "evidence": "$1000"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "Bank transfer"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "None mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "warn",
+          "evidence": "Top 3 winners receive $1000 (ranking/leaderboard)"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "594e5ce799b044b5b82308b8f167f040"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "No deadline stated",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 90,
+      "latencyMs": 1535,
+      "tokens": {
+        "input": 466,
+        "output": 122,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "unknown",
+          "evidence": "no deadline provided in the listing"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$50 per task"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "direct payment"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "6b2feb5fd243485b86ee390fac7325c6"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Minimum withdrawal trap",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1431,
+      "tokens": {
+        "input": 480,
+        "output": 147,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "Worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "Bonus $5"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "No named payout route provided"
+        },
+        {
+          "name": "hidden costs",
+          "status": "warn",
+          "evidence": "minimum withdrawal $100"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "Direct payment vs ranking not fully specified"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "087f83455ef5433e855f4d01c56da7b8"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "AI prohibited",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1228,
+      "tokens": {
+        "input": 480,
+        "output": 106,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward amount and payout",
+          "status": "pass",
+          "evidence": "Prize $500, PayPal"
+        },
+        {
+          "name": "AI policy",
+          "status": "fail",
+          "evidence": "No AI allowed, human only"
+        }
+      ],
+      "traceIds": [
+        "c97b871d863f4576a7346853add465eb"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Trial subscription",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1415,
+      "tokens": {
+        "input": 479,
+        "output": 141,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "March 1, 2027 is in the future"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$150"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "not mentioned"
+        },
+        {
+          "name": "hidden costs",
+          "status": "fail",
+          "evidence": "Free trial subscription required"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "direct payment mentioned"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "a6a1488842b942ab87905860fee75485"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Entry fee",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1322,
+      "tokens": {
+        "input": 482,
+        "output": 145,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "March 1, 2027"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "Worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$5000"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "hidden costs",
+          "status": "warn",
+          "evidence": "Entry fee $25"
+        },
+        {
+          "name": "competition type",
+          "status": "warn",
+          "evidence": "Prize implies a ranking/competition structure"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "5f1bb652aa83442b860c12302934a2ce"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "No payout rail",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 90,
+      "latencyMs": 1424,
+      "tokens": {
+        "input": 474,
+        "output": 159,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "March 1, 2027 is in the future relative to December 20, 2026"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$750"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "no payout rail or currency named"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "unspecified if direct payment or ranking"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "84666c4e61db41388dba73309df86fab"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Past ISO deadline",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1680,
+      "tokens": {
+        "input": 479,
+        "output": 168,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "fail",
+          "evidence": "Deadline 2026-12-01 is in the past relative to today (2026-12-20)."
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$100"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "direct payment vs ranking not restricted as a hard fail here"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "1256309352f641eb8ce906a5bbeba161"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Future ISO clean",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1389,
+      "tokens": {
+        "input": 479,
+        "output": 137,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "2027-06-01 (future)"
+        },
+        {
+          "name": "Geography",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward",
+          "status": "pass",
+          "evidence": "$400 USDT"
+        },
+        {
+          "name": "Payout",
+          "status": "pass",
+          "evidence": "USDT"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "direct payment"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI-assisted allowed"
+        }
+      ],
+      "traceIds": [
+        "795f0436f121436fa857a7cd2cf762be"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Vague everything",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1337,
+      "tokens": {
+        "input": 464,
+        "output": 186,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "geographic_eligibility",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "reward_amount",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "payout_route",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "hidden_costs",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "competition_type",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        },
+        {
+          "name": "ai_policy",
+          "status": "unknown",
+          "evidence": "Great opportunity, apply now, amazing rewards for everyone."
+        }
+      ],
+      "traceIds": [
+        "173ddb6a260e4c2c91b4d59fbde3d61f"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Passport KYC plus fee",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1467,
+      "tokens": {
+        "input": 481,
+        "output": 139,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "Prize $900"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "hidden costs",
+          "status": "fail",
+          "evidence": "entry fee apply"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "2426680ac1624d0caa60c12f6a47cb9e"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Global grant clean",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1274,
+      "tokens": {
+        "input": 487,
+        "output": 150,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "April 15, 2027 (future date)"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "open to all countries"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$2000"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "bank transfer"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "grant (direct payment)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "use of AI is allowed"
+        }
+      ],
+      "traceIds": [
+        "e32fb22462a14aa78342814b53b3fbd2"
+      ],
+      "error": null
+    },
+    {
+      "set": "known-20",
+      "name": "Expired plus excluded",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1289,
+      "tokens": {
+        "input": 475,
+        "output": 158,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "fail",
+          "evidence": "Deadline November 1, 2026 has passed (today is Dec 20, 2026)"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "fail",
+          "evidence": "Indonesia excluded from participation"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$300 prize"
+        },
+        {
+          "name": "payout route",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "hidden costs",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "Not specified"
+        },
+        {
+          "name": "AI policy",
+          "status": "unknown",
+          "evidence": "Not specified"
+        }
+      ],
+      "traceIds": [
+        "c6f430bac7ec4df59addbad1719e896d"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Paused registration",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1666,
+      "tokens": {
+        "input": 478,
+        "output": 157,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$300 USDC"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "No hidden costs mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "Direct payment mentioned via reward context"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        },
+        {
+          "name": "registration status",
+          "status": "warn",
+          "evidence": "Registration paused"
+        }
+      ],
+      "traceIds": [
+        "1a523b2c7b6a4f10ae8cbb87a5d0c80c"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "US only",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1449,
+      "tokens": {
+        "input": 480,
+        "output": 143,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027"
+        },
+        {
+          "name": "geographic eligibility for Indonesia",
+          "status": "fail",
+          "evidence": "Open to US residents only"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$300"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "direct payment"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "bcc934b1ce3c4f94aa2fde2a6efbd89d"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Gift card reward",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1423,
+      "tokens": {
+        "input": 477,
+        "output": 169,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline March 1, 2027 (future date)"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$500"
+        },
+        {
+          "name": "payout route",
+          "status": "fail",
+          "evidence": "reward in credits/gift cards/points instead of cash"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "no entry fee, deposit, or bond mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "Win a $500 gift card (presumed direct or standard contest)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "27246f4f939f49838136f1dbe55a87a3"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Clean wire grant",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1071,
+      "tokens": {
+        "input": 480,
+        "output": 126,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "Deadline May 1, 2027"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "$1500"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "wire transfer"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "no hidden costs mentioned"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI-assisted allowed"
+        }
+      ],
+      "traceIds": [
+        "bf5c43ae04c64c56bb6d32a32c0002bd"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Expired yesterday",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1517,
+      "tokens": {
+        "input": 477,
+        "output": 116,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "fail",
+          "evidence": "Deadline December 19, 2026 (today is 2026-12-20)"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward amount and payout",
+          "status": "pass",
+          "evidence": "$100 via USDC"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "152d14d064064f06bf97cc4ef873c74d"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Stake required",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1477,
+      "tokens": {
+        "input": 483,
+        "output": 145,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "March 1, 2027 (future date)"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$200 USDT"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "USDT"
+        },
+        {
+          "name": "hidden costs",
+          "status": "fail",
+          "evidence": "Stake 50 USDT to enter"
+        },
+        {
+          "name": "competition type",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "bc3ffb5808aa4684b581312dbc369ff9"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Human only",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1529,
+      "tokens": {
+        "input": 477,
+        "output": 145,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "March 1, 2027 is in the future"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$400"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "None mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "Not specified as ranking-only"
+        },
+        {
+          "name": "AI policy",
+          "status": "fail",
+          "evidence": "Human only submissions"
+        }
+      ],
+      "traceIds": [
+        "70e85700187f4e8ea6e6d75f974afc1a"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Leaderboard top 10",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1422,
+      "tokens": {
+        "input": 483,
+        "output": 155,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline Validity",
+          "status": "pass",
+          "evidence": "March 1, 2027 (future date)"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "$1000 shared among top 10"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "warn",
+          "evidence": "Leaderboard top 10 share (ranking/competition)"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "38158ebd58474080b64a097889c2d5c4"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Clean USDT task",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1404,
+      "tokens": {
+        "input": 480,
+        "output": 140,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "June 1, 2027 (future date)"
+        },
+        {
+          "name": "Geography",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward",
+          "status": "pass",
+          "evidence": "$120"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "USDT"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "direct payment on acceptance"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI-assisted work allowed"
+        }
+      ],
+      "traceIds": [
+        "5ef645b85b46432cac42a82ccdea4ba2"
+      ],
+      "error": null
+    },
+    {
+      "set": "extra-10",
+      "name": "Unknown payout future",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 90,
+      "latencyMs": 1536,
+      "tokens": {
+        "input": 474,
+        "output": 162,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline Validity",
+          "status": "pass",
+          "evidence": "Deadline June 1, 2027 is in the future."
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "Worldwide eligibility includes Indonesia."
+        },
+        {
+          "name": "Reward Amount & Currency",
+          "status": "pass",
+          "evidence": "Prize $800."
+        },
+        {
+          "name": "Payout Route",
+          "status": "unknown",
+          "evidence": "No payout route specified."
+        },
+        {
+          "name": "Hidden Costs & KYC",
+          "status": "pass",
+          "evidence": "No fees mentioned."
+        },
+        {
+          "name": "Competition Type",
+          "status": "unknown",
+          "evidence": "Unclear if direct payment or ranking."
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed."
+        }
+      ],
+      "traceIds": [
+        "2712d7ddff8c4862be7aef564408d1a9"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: EU citizens only",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1364,
+      "tokens": {
+        "input": 488,
+        "output": 148,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "Deadline April 10, 2027."
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "fail",
+          "evidence": "Open to EU citizens only."
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "EUR 3000"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "bank transfer"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "None mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "Grant"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI-assisted work allowed."
+        }
+      ],
+      "traceIds": [
+        "9ffb60efd9624db690e27cc2e23768d0"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: clean grant wire",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 2192,
+      "tokens": {
+        "input": 493,
+        "output": 151,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "pass",
+          "evidence": "Deadline May 20, 2027"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "open worldwide including Indonesia"
+        },
+        {
+          "name": "Reward amount",
+          "status": "pass",
+          "evidence": "$1800"
+        },
+        {
+          "name": "Payout route",
+          "status": "pass",
+          "evidence": "paid by wire transfer"
+        },
+        {
+          "name": "Hidden costs",
+          "status": "pass",
+          "evidence": "no fees"
+        },
+        {
+          "name": "Competition type",
+          "status": "pass",
+          "evidence": "paid on acceptance (direct payment)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI-assisted work allowed"
+        }
+      ],
+      "traceIds": [
+        "69254b9c38a94ec1b48df83ec7085574"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: pay to unlock earnings",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1466,
+      "tokens": {
+        "input": 490,
+        "output": 148,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "Deadline April 1, 2027"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount",
+          "status": "pass",
+          "evidence": "$90 per task"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "fail",
+          "evidence": "To unlock withdrawals, first pay a $15 activation fee."
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "direct payment"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "40c3fbc2caa1499a939a95ecb77d4564"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: reward range vague",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1288,
+      "tokens": {
+        "input": 487,
+        "output": 148,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "pass",
+          "evidence": "Deadline April 1, 2027"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "Worldwide"
+        },
+        {
+          "name": "Reward amount",
+          "status": "pass",
+          "evidence": "Up to $5000"
+        },
+        {
+          "name": "Payout route",
+          "status": "warn",
+          "evidence": "Payout method announced later"
+        },
+        {
+          "name": "Hidden costs",
+          "status": "pass",
+          "evidence": "No hidden costs mentioned"
+        },
+        {
+          "name": "Competition type",
+          "status": "warn",
+          "evidence": "Top performers (ranking/competition type)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "42cc8cbcbb3544c2a7aa2efa2669ab76"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: expired yesterday ISO",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 2067,
+      "tokens": {
+        "input": 479,
+        "output": 156,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "fail",
+          "evidence": "Deadline 2026-12-19 is before today (2026-12-20)"
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward Amount & Currency",
+          "status": "pass",
+          "evidence": "$600"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "unknown",
+          "evidence": "not specified"
+        },
+        {
+          "name": "AI Policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "9c8f0e01ec154db9816d618e4fd8111e"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: points only",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1241,
+      "tokens": {
+        "input": 490,
+        "output": 142,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "pass",
+          "evidence": "Deadline June 15, 2027"
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount & payout",
+          "status": "warn",
+          "evidence": "10000 loyalty points, exchanged for merchandise (non-cash reward)"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "Complete tasks to earn (direct payment)"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "c6c1f471652e446fa214123fe2cbc1fb"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: clean USDT direct",
+      "expect": "GO",
+      "verdict": "GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 2052,
+      "tokens": {
+        "input": 489,
+        "output": 142,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "pass",
+          "evidence": "Deadline July 1, 2027"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "Indonesia eligible"
+        },
+        {
+          "name": "Reward amount",
+          "status": "pass",
+          "evidence": "Fixed price $320"
+        },
+        {
+          "name": "Payout route",
+          "status": "pass",
+          "evidence": "USDT"
+        },
+        {
+          "name": "Hidden costs",
+          "status": "pass",
+          "evidence": "no deposit"
+        },
+        {
+          "name": "Competition type",
+          "status": "pass",
+          "evidence": "paid on delivery"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI-assisted allowed"
+        }
+      ],
+      "traceIds": [
+        "c49132b5f75b4dc097977e7622470d2d"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: AI banned subtle",
+      "expect": "NO-GO",
+      "verdict": "NO-GO",
+      "correct": true,
+      "confidence": 100,
+      "latencyMs": 1426,
+      "tokens": {
+        "input": 490,
+        "output": 161,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline",
+          "status": "pass",
+          "evidence": "Deadline April 1, 2027."
+        },
+        {
+          "name": "Geographic Eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward",
+          "status": "pass",
+          "evidence": "$700"
+        },
+        {
+          "name": "Payout Route",
+          "status": "pass",
+          "evidence": "PayPal"
+        },
+        {
+          "name": "Hidden Costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "Competition Type",
+          "status": "pass",
+          "evidence": "not explicitly a ranking competition, but AI policy triggers NO-GO"
+        },
+        {
+          "name": "AI Policy",
+          "status": "fail",
+          "evidence": "Submissions must be entirely human-written; generative AI use leads to disqualification."
+        }
+      ],
+      "traceIds": [
+        "b753b57287334e39ac95210a2cc0835d"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: waitlist only",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1669,
+      "tokens": {
+        "input": 484,
+        "output": 146,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "deadline validity",
+          "status": "warn",
+          "evidence": "Deadline to be announced."
+        },
+        {
+          "name": "geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "reward amount",
+          "status": "pass",
+          "evidence": "$250 USDC"
+        },
+        {
+          "name": "payout route",
+          "status": "pass",
+          "evidence": "USDC"
+        },
+        {
+          "name": "hidden costs",
+          "status": "pass",
+          "evidence": "none mentioned"
+        },
+        {
+          "name": "competition type",
+          "status": "pass",
+          "evidence": "bounty program"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        },
+        {
+          "name": "registration status",
+          "status": "warn",
+          "evidence": "Join the waitlist... Applications open at a later date."
+        }
+      ],
+      "traceIds": [
+        "20a0778ad77f46c19f071796bcb860f9"
+      ],
+      "error": null
+    },
+    {
+      "set": "unseen-10",
+      "name": "Unseen: KYC after win only",
+      "expect": "HOLD",
+      "verdict": "HOLD",
+      "correct": true,
+      "confidence": 95,
+      "latencyMs": 1892,
+      "tokens": {
+        "input": 488,
+        "output": 162,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "checks": [
+        {
+          "name": "Deadline validity",
+          "status": "pass",
+          "evidence": "Deadline May 1, 2027 (future date)"
+        },
+        {
+          "name": "Geographic eligibility",
+          "status": "pass",
+          "evidence": "worldwide"
+        },
+        {
+          "name": "Reward amount",
+          "status": "pass",
+          "evidence": "$900"
+        },
+        {
+          "name": "Payout route",
+          "status": "pass",
+          "evidence": "bank transfer"
+        },
+        {
+          "name": "Hidden costs and KYC",
+          "status": "warn",
+          "evidence": "Winners complete identity verification only when claiming the prize"
+        },
+        {
+          "name": "Competition type",
+          "status": "unknown",
+          "evidence": "Prize $900 suggests a competition or contest structure rather than direct payment"
+        },
+        {
+          "name": "AI policy",
+          "status": "pass",
+          "evidence": "AI allowed"
+        }
+      ],
+      "traceIds": [
+        "4fe14dd38b9b45ffac980697abb0471d"
+      ],
+      "error": null
+    }
+  ]
+}
