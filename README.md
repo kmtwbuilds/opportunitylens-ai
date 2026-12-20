@@ -109,5 +109,5 @@ Raw results live in `experiments/results-final-before.json`,
 - Evidence audit: `docs/FINAL-EVIDENCE-REVIEW.md`
 - Publication checklist: `docs/PUBLICATION-CHECKLIST.md`
 
-Status: local release candidate. Not published, not submitted, repository
-not public. No license has been chosen yet.
+Status: public repository, MIT licensed. Article unpublished,
+competition submission pending.
