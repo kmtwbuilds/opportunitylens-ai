@@ -2,6 +2,7 @@
 title: "18/40 to 39/40: Debugging an AI Opportunity Agent with Sentry Traces"
 published: false
 tags: devchallenge, sentrychallenge
+cover_image: https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/cover.png
 ---
 
 *This is a submission for the [Sentry Agent Tracing Challenge](https://dev.to/challenges/sentry-2026-12-02).*
@@ -36,8 +37,12 @@ turns that preflight into an evidence-backed decision instead of a vibe.
 
 ## Demo
 
-[PUBLISHING PLACEHOLDER — approval required: demo video link. The local recording is 25.5
-seconds, captured from the real app and a live dashboard run.]
+{% embed https://youtu.be/uKyQQHRU0g8 %}
+
+59-second cinematic technical demo: the real app, real Sentry waterfall
+and tool execution, the 18/40 → 39/40 tuning-set result, the 10/10 blind
+test (n=10), and the one remaining failure. If the embed does not load,
+watch it directly: https://youtu.be/uKyQQHRU0g8
 
 Source code: https://github.com/kmtwbuilds/opportunitylens-ai (MIT License).
 Judge setup: `npm install`, set `GEMINI_API_KEY` (free tier) and `SENTRY_DSN`,
@@ -67,7 +72,7 @@ and rebuilt the agent loop around real Gemini calls. That detour mattered:
 Sentry made the fake-looking trace obvious, and the replacement trace now
 shows real network inference and tool execution.
 
-![Sentry waterfall for a real URL evaluation: Gemini chat, execute_tool fetch_official_source with an HTTP GET child span, then a second Gemini chat. Root duration 3.74 seconds, five spans, environment llm-real.](screenshots/llm-real-waterfall.jpg)
+![Sentry waterfall for a real URL evaluation: Gemini chat, execute_tool fetch_official_source with an HTTP GET child span, then a second Gemini chat. Root duration 3.74 seconds, five spans, environment llm-real.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/llm-real-waterfall.jpg)
 
 *Figure 1 — The complete URL-agent loop. Trace
 `ffd876c65fb64260b8c91b66e83596c3`, environment `llm-real`: Gemini chat
@@ -102,7 +107,7 @@ add noise. The product URL path enables tools, as Figure 1 shows. Keeping
 the two paths separate made the labelled evaluation cheaper and easier to
 interpret, while the URL trace proves the full agent loop.
 
-![Sentry AI Agents Overview for the after run: 40 OpportunityLens agent runs, estimated cost $0.0207, Tool Calls panel empty, and trace rows showing zero errors, one LLM call, zero tool calls, and roughly 590-650 total tokens each.](screenshots/ai-agents-overview-after.jpg)
+![Sentry AI Agents Overview for the after run: 40 OpportunityLens agent runs, estimated cost $0.0207, Tool Calls panel empty, and trace rows showing zero errors, one LLM call, zero tool calls, and roughly 590-650 total tokens each.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/ai-agents-overview-after.jpg)
 
 *Figure 2 — AI Agents Overview, environment `final-validation-after`: 40
 agent runs and an empty Tool Calls panel. The zero is intentional for the
@@ -137,7 +142,7 @@ The run date was December 20, 2026, so the expected verdict was
 **NO-GO**. The agent returned **GO** with 95 confidence and marked
 Deadline Validity as `pass`.
 
-![Sentry Agent Activity for the before trace in final-validation-before: one Gemini chat span, root duration 1.26 seconds, two spans.](screenshots/before-expired-trace.jpg)
+![Sentry Agent Activity for the before trace in final-validation-before: one Gemini chat span, root duration 1.26 seconds, two spans.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/before-expired-trace.jpg)
 
 *Figure 3 — Before: the expired-listing scenario was technically
 successful but semantically wrong. Expected NO-GO, actual GO. Trace
@@ -187,7 +192,7 @@ trace is `46cbb07b9b224b07a57c3d34d32eeb26`, environment
 `final-validation-after`, 478 input / 154 output provider tokens,
 1,142 ms.
 
-![Sentry Agent Activity for the optimized identical expired-listing scenario: one Gemini chat span, 1.14 seconds, 478 input and 154 output tokens, environment final-validation-after.](screenshots/after-expired-trace.jpg)
+![Sentry Agent Activity for the optimized identical expired-listing scenario: one Gemini chat span, 1.14 seconds, 478 input and 154 output tokens, environment final-validation-after.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/after-expired-trace.jpg)
 
 *Figure 4 — After: the identical expired-listing scenario. Expected
 NO-GO, actual NO-GO. Trace `46cbb07b9b224b07a57c3d34d32eeb26`,
@@ -204,7 +209,7 @@ on a tuning set, not a held-out generalization estimate. The held-out
 check was the blind run after freezing the prompt: **10/10**, with no
 prompt changes afterward.
 
-![Sentry Agent Activity for a blind-test trace: one Gemini chat, 1.60 seconds, 484 input and 161 output tokens, environment blind-test-2026-12-20.](screenshots/blind-test-agent-activity.jpg)
+![Sentry Agent Activity for a blind-test trace: one Gemini chat, 1.60 seconds, 484 input and 161 output tokens, environment blind-test-2026-12-20.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/blind-test-agent-activity.jpg)
 
 *Figure 5 — Blind held-out evidence. “Blind: leaderboard pool” expected
 HOLD and returned HOLD. Trace `7f9331744458490d919db3770b5d9104`,
@@ -220,7 +225,7 @@ One miss remains, documented rather than overfitted away:
 
 Expected **HOLD**, actual **GO**, confidence 100.
 
-![Sentry Agent Activity for the remaining ranking-competition miss in final-validation-after: one Gemini chat, 1.70 seconds, 483 input and 149 output tokens.](screenshots/remaining-ranking-miss.jpg)
+![Sentry Agent Activity for the remaining ranking-competition miss in final-validation-after: one Gemini chat, 1.70 seconds, 483 input and 149 output tokens.](https://raw.githubusercontent.com/kmtwbuilds/opportunitylens-ai/master/docs/screenshots/remaining-ranking-miss.jpg)
 
 *Figure 6 — The remaining failure. Trace
 `594e5ce799b044b5b82308b8f167f040`, environment

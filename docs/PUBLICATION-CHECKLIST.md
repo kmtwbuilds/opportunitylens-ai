@@ -1,8 +1,9 @@
 # Publication checklist — OpportunityLens AI (2026-12-20)
 
-Status: publication-ready draft; code frozen; **not published, not
-submitted, repository not public**. Nothing below may proceed without
-Yusuf's approval.
+Status: publication-ready draft; code frozen; **article not published,
+competition not submitted**. Repository is public (MIT) and the demo
+video is uploaded to YouTube Unlisted. Publishing/submitting still
+requires Yusuf's final approval.
 
 ## Done
 
@@ -23,9 +24,12 @@ Yusuf's approval.
 - [x] Privacy audit: article screenshot crops exclude phone/browser
   chrome, egress geo, and long attribute panels; no DSN/API key/email/
   password in crops or tracked repository files. Do not publish originals.
-- [x] No TODO/TBD/screenshot placeholders remain in the article. The only
-  placeholders are the two approval-gated publishing links below.
-- [x] Cover, dashboard screenshot, and 25.5s demo video exist locally.
+- [x] No TODO/TBD/placeholder text remains in the article; demo embed,
+  repository link, cover, and all six figures are integrated.
+- [x] Cover, dashboard screenshot, and final 59s 1080p cinematic demo
+  video; demo uploaded to YouTube Unlisted
+  (https://youtu.be/uKyQQHRU0g8) and embedded in the article with a
+  direct-link fallback.
 - [x] Final editorial corrections (2026-12-20): "an 18/40" grammar;
   payout currency alone does not establish a payment method or payout
   accessibility; cache token-saving claim removed (unmeasured); opening
@@ -42,12 +46,13 @@ Yusuf's approval.
 ## Remaining (approval-gated)
 
 - [ ] Yusuf approval to publish.
-- [ ] DEV username/account confirmation; paste final draft into DEV,
-  upload cover + six figures, keep `#sentrychallenge` tag.
-- [ ] Approval to create/push public repository; replace repository
-  placeholder with the public URL and re-check judge setup from a clean
-  clone (`npm install`, `GEMINI_API_KEY`, `SENTRY_DSN`, `npm start`).
-- [ ] Upload demo video; replace demo placeholder with the public link.
+- [x] DEV username confirmed (kmtw2202); paste-ready article body and
+  phone upload guide prepared. Yusuf still pastes it into DEV as an
+  unpublished draft and uploads the cover; keep `#sentrychallenge` tag.
+- [x] Public repository created/pushed with MIT License
+  (https://github.com/kmtwbuilds/opportunitylens-ai); clean-clone judge
+  setup re-checked.
+- [x] Demo video uploaded to YouTube Unlisted; embed integrated.
 - [ ] Final read-through in DEV preview (figures render, captions match,
   no placeholder text remains) before pressing publish/submit.
 - [ ] Submit before 28 Dec 2026 14:59 WIB (internal target 25 Dec).
