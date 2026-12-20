@@ -39,9 +39,9 @@ turns that preflight into an evidence-backed decision instead of a vibe.
 [PUBLISHING PLACEHOLDER — approval required: demo video link. The local recording is 25.5
 seconds, captured from the real app and a live dashboard run.]
 
-[PUBLISHING PLACEHOLDER — approval required: public repository link. Judge setup: `npm install`,
-set `GEMINI_API_KEY` (free tier) and `SENTRY_DSN`, run `npm start`, then
-open `http://localhost:4173`. No login is required.]
+Source code: https://github.com/kmtwbuilds/opportunitylens-ai (MIT License).
+Judge setup: `npm install`, set `GEMINI_API_KEY` (free tier) and `SENTRY_DSN`,
+run `npm start`, then open `http://localhost:4173`. No login is required.
 
 ## How I Traced My Agent with Sentry
 
