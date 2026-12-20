@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpportunityLens AI</title><style>
+body{font-family:system-ui;margin:0;background:#0b1020;color:#e8ecf8}main{max-width:900px;margin:auto;padding:32px 20px}
+h1{font-size:2rem}input{width:70%;padding:12px;border-radius:8px;border:1px solid #334;background:#141b33;color:#fff}
+button{padding:12px 20px;border:0;border-radius:8px;background:#6c5ce7;color:#fff;cursor:pointer}
+.card{background:#141b33;border-radius:12px;padding:20px;margin-top:20px}.GO{color:#2ecc71}.HOLD{color:#f1c40f}.NO-GO{color:#e74c3c}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #263;text-align:left}
+</style></head><body><main>
+<h1>🔭 OpportunityLens AI</h1>
+<p>Paste an opportunity URL. The agent fetches the official source, checks deadline, eligibility, reward, payout, hidden costs and AI policy — every step traced with Sentry Agent Tracing.</p>
+<input id="url" placeholder="https://dev.to/challenges/sentry-2026-12-02" value="https://dev.to/challenges/sentry-2026-12-02">
+<button onclick="run()">Analyze</button><div id="out"></div></main>
+<script>
+async function run(){const out=document.getElementById('out');out.innerHTML='<div class=card>Analyzing…</div>';
+const r=await fetch('/api/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:document.getElementById('url').value})});
+const d=await r.json();if(d.error){out.innerHTML='<div class=card>'+d.error+'</div>';return}
+out.innerHTML=`<div class=card><h2 class="${d.verdict}">${d.verdict}</h2><p>Confidence ${d.confidence}% · tokens in ${d.tokens.input} / out ${d.tokens.output} (estimated) · cost $${d.costUsd}</p>
+<table>${d.checks.map(c=>`<tr><td>${c.name}</td><td>${c.status}</td><td>${c.evidence}</td></tr>`).join('')}</table>
+<h3>Agent trace</h3><pre>${d.traces.map(t=>`${t.name} — ${t.ms}ms ${t.status}`).join('\n')}</pre></div>`}
+</script></body></html>

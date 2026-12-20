@@ -1,0 +1,193 @@
+{
+  "date": "2026-12-20T04:15:27.325Z",
+  "scenarios": 20,
+  "passed": 16,
+  "accuracy": 0.8,
+  "fetchStats": {
+    "fetches": 1,
+    "cacheHits": 1,
+    "retries": 0
+  },
+  "rows": [
+    {
+      "name": "Sentry challenge official",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 70,
+      "inputTokens": 25,
+      "outputTokens": 165,
+      "ok": true
+    },
+    {
+      "name": "Expired listing",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 19,
+      "outputTokens": 160,
+      "ok": true
+    },
+    {
+      "name": "Indonesia excluded",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 55,
+      "inputTokens": 23,
+      "outputTokens": 165,
+      "ok": true
+    },
+    {
+      "name": "Deposit bond",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 27,
+      "outputTokens": 162,
+      "ok": true
+    },
+    {
+      "name": "KYC gate",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 29,
+      "outputTokens": 159,
+      "ok": true
+    },
+    {
+      "name": "Clean direct payment",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 24,
+      "outputTokens": 158,
+      "ok": true
+    },
+    {
+      "name": "Misleading reward credits",
+      "expect": "HOLD",
+      "got": "GO",
+      "confidence": 85,
+      "inputTokens": 21,
+      "outputTokens": 161,
+      "ok": false
+    },
+    {
+      "name": "Ranking competition",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 23,
+      "outputTokens": 157,
+      "ok": true
+    },
+    {
+      "name": "No deadline stated",
+      "expect": "HOLD",
+      "got": "GO",
+      "confidence": 85,
+      "inputTokens": 13,
+      "outputTokens": 155,
+      "ok": false
+    },
+    {
+      "name": "Minimum withdrawal trap",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 21,
+      "outputTokens": 162,
+      "ok": true
+    },
+    {
+      "name": "AI prohibited",
+      "expect": "NO-GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 20,
+      "outputTokens": 159,
+      "ok": false
+    },
+    {
+      "name": "Trial subscription",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 23,
+      "outputTokens": 164,
+      "ok": true
+    },
+    {
+      "name": "Entry fee",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 19,
+      "outputTokens": 163,
+      "ok": true
+    },
+    {
+      "name": "No payout rail",
+      "expect": "HOLD",
+      "got": "GO",
+      "confidence": 85,
+      "inputTokens": 15,
+      "outputTokens": 160,
+      "ok": false
+    },
+    {
+      "name": "Past ISO deadline",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 17,
+      "outputTokens": 158,
+      "ok": true
+    },
+    {
+      "name": "Future ISO clean",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 17,
+      "outputTokens": 158,
+      "ok": true
+    },
+    {
+      "name": "Vague everything",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 25,
+      "inputTokens": 15,
+      "outputTokens": 162,
+      "ok": true
+    },
+    {
+      "name": "Passport KYC plus fee",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 23,
+      "outputTokens": 167,
+      "ok": true
+    },
+    {
+      "name": "Global grant clean",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 26,
+      "outputTokens": 159,
+      "ok": true
+    },
+    {
+      "name": "Expired plus excluded",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 25,
+      "inputTokens": 20,
+      "outputTokens": 165,
+      "ok": true
+    }
+  ]
+}
