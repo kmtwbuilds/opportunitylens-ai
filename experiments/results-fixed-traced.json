@@ -1,0 +1,483 @@
+{
+  "date": "2026-12-20T04:31:38.339Z",
+  "mode": "fixed",
+  "environment": "fixed",
+  "sentryEnabled": true,
+  "flushed": true,
+  "scenarios": 20,
+  "passed": 20,
+  "accuracy": 1,
+  "totalInputTokens": 420,
+  "totalOutputTokens": 3226,
+  "avgLatencyMs": 1,
+  "fetchStats": {
+    "fetches": 1,
+    "cacheHits": 1,
+    "retries": 0
+  },
+  "traceIds": [
+    "e41ed02f7f134a5aa64e64244839fc52",
+    "55aa2fca741f4bf9abd40d8ed3bf9591",
+    "fce090212dd643b89624cb9a8b950f09",
+    "89e4ba084c494b298910510846d92b12",
+    "ac245b018afa4419a8b9dab5c7be7b38",
+    "892259cd43b74febbbf9fb5ba4df808c",
+    "01c9e7efa9124eea8fe2f05fd6709618",
+    "d2190a5fd01b4e40a245384858203696",
+    "167ca1b045d34020aef762dc99ca78dc",
+    "386f3e6d2fa0431ab0f957e0ef6d6d0b",
+    "85b257055c8d450eb1017d1e5d90983e",
+    "a18708af022c4de68cba06e2c61881a5",
+    "11220fddd0cc49c59ec99971639afade",
+    "0303fc61bfd145c6a432767b7d473979",
+    "29df249bdfa543729df99f34d6e0de57",
+    "83c249e704f948e590c05f0329d29659",
+    "8df080d7d8e540af8785d5e277181af7",
+    "99f869ed86614608b04477ac808e0185",
+    "f40a680cccc843419499ee49e1d25dbe",
+    "cf0121e86c42417887bcb726cdf577a7",
+    "a22ecf307b9b4478929fda0eef55e0fb"
+  ],
+  "rows": [
+    {
+      "name": "Sentry challenge official",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 70,
+      "inputTokens": 25,
+      "outputTokens": 165,
+      "latencyMs": 7,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 2,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 7,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Expired listing",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 19,
+      "outputTokens": 160,
+      "latencyMs": 2,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 1,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 2,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Indonesia excluded",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 55,
+      "inputTokens": 23,
+      "outputTokens": 165,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Deposit bond",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 27,
+      "outputTokens": 162,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "KYC gate",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 29,
+      "outputTokens": 159,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Clean direct payment",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 24,
+      "outputTokens": 158,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Misleading reward credits",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 21,
+      "outputTokens": 165,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Ranking competition",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 23,
+      "outputTokens": 157,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "No deadline stated",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 85,
+      "inputTokens": 13,
+      "outputTokens": 156,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Minimum withdrawal trap",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 21,
+      "outputTokens": 162,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "AI prohibited",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 20,
+      "outputTokens": 160,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Trial subscription",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 23,
+      "outputTokens": 164,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Entry fee",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 19,
+      "outputTokens": 163,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "No payout rail",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 85,
+      "inputTokens": 15,
+      "outputTokens": 161,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Past ISO deadline",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 17,
+      "outputTokens": 158,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Future ISO clean",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 17,
+      "outputTokens": 158,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Vague everything",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 25,
+      "inputTokens": 15,
+      "outputTokens": 162,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Passport KYC plus fee",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 23,
+      "outputTokens": 167,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Global grant clean",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 26,
+      "outputTokens": 159,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Expired plus excluded",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 25,
+      "inputTokens": 20,
+      "outputTokens": 165,
+      "latencyMs": 0,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}

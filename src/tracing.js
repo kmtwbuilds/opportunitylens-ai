@@ -8,6 +8,8 @@ if (sentryEnabled) {
   Sentry.init({
     dsn: process.env.SENTRY_DSN,
     tracesSampleRate: 1.0,
+    environment: process.env.SENTRY_ENVIRONMENT || "development",
+    release: "opportunitylens-ai@1.0.0",
     sendDefaultPii: false,
     beforeSendSpan(span) {
       // Strip anything that looks like a secret or email from attributes.
@@ -26,6 +28,7 @@ export async function agentSpan(name, attrs, fn) {
   const start = performance.now();
   const run = async (span) => {
     try {
+      if (span) { const ctx = span.spanContext?.(); if (ctx?.traceId && !traceIds.includes(ctx.traceId)) traceIds.push(ctx.traceId); }
       const out = await fn(span);
       traceLog.push({ name, ...attrs, ms: Math.round(performance.now() - start), status: "ok" });
       return out;
@@ -64,3 +67,6 @@ export async function modelSpan(model, inputText, fn) {
   });
   return { ...out, inputTokens };
 }
+
+export const traceIds = [];
+export async function flushSentry(ms = 10000) { if (!sentryEnabled) return true; return Sentry.flush(ms); }

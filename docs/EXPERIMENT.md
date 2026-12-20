@@ -13,3 +13,13 @@ After: 20/20. Unit tests 3/3.
 Duplicate-fetch waste: same URL analyzed twice = 1 fetch + 1 cache hit
 (fetchStats in results), so no repeated token spend on identical sources.
 Retries: bounded at 2 with backoff, counted in stats and visible as error spans.
+
+## Live Sentry run (2026-12-20)
+Real telemetry sent to the opportunitylens-ai Sentry project (Node.js,
+Error Monitoring + Tracing), DSN supplied via SENTRY_DSN env only.
+- environment=baseline: 20 scenarios, 16/20, 420 input / 3219 output tokens (est.), flush ok, 20 trace IDs in experiments/results-baseline-traced.json
+- environment=fixed: 20/20, 420 / 3226 tokens, 1 fetch + 1 cache hit, 21 traces in experiments/results-fixed-traced.json
+- environment=extra: 10 new scenarios, first run 8/10 — "registration paused" and "US residents only" incorrectly returned GO.
+- Fixes: paused/closed registration flagged as hidden cost; explicit residents-only restriction fails geographic eligibility.
+- environment=extra-fixed: 10/10, 195 / 1604 tokens, traces in experiments/results-extra-traced.json
+Unit tests 3/3 after fixes.

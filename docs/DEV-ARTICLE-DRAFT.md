@@ -27,7 +27,7 @@ wraps `execute_tool fetch_official_source` and `chat
 opportunitylens-rules-v1`, carrying token usage, latency and error types.
 `sendDefaultPii: false` plus an attribute scrubber keep credentials and
 personal data out of telemetry.
-[TODO: real Sentry AI Agents dashboard screenshots after DSN is set]
+Live traces were sent on 2026-12-20 to the opportunitylens-ai project across baseline, fixed, extra and extra-fixed environments; trace IDs are recorded in experiments/results-*-traced.json. [TODO: attach real dashboard screenshots taken from the Sentry UI]
 
 ## What the Traces Showed
 1. Performance: one fetch + one model span per analysis; duplicate URLs hit
@@ -39,6 +39,9 @@ personal data out of telemetry.
    and unknown deadline/payout still produced GO.
 3. How I fixed it: banned-AI check first, credits flagged as hidden cost,
    critical unknowns force HOLD. After: 20/20, unit tests 3/3.
+4. A second live batch of 10 new scenarios scored 8/10: "registration
+   paused" and "US residents only" still returned GO. Both are now flagged,
+   and the extra-fixed environment run scores 10/10.
 
 ## Traces and Screenshots
 [TODO: Sentry screenshots — required, must be real]

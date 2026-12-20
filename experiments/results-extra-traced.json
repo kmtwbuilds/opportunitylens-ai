@@ -1,0 +1,252 @@
+{
+  "date": "2026-12-20T04:31:52.352Z",
+  "mode": "extra",
+  "environment": "extra-fixed",
+  "sentryEnabled": true,
+  "flushed": true,
+  "scenarios": 10,
+  "passed": 10,
+  "accuracy": 1,
+  "totalInputTokens": 195,
+  "totalOutputTokens": 1604,
+  "avgLatencyMs": 2,
+  "fetchStats": {
+    "fetches": 0,
+    "cacheHits": 0,
+    "retries": 0
+  },
+  "traceIds": [
+    "b455006dcf76471f817592ba263e042f",
+    "442c5c2649dc478a9e05b0b845d1338a",
+    "c3ab75c4ae3b40d7ab57df34882e894b",
+    "a767d1a233364aa892e9fda0259c8e49",
+    "1c3a9b8f55b742a581bac11d1570f857",
+    "2b06b0697f8b4f2dbb327de7494f2128",
+    "895337d4497a4316a1be2c446d30d60c",
+    "0014859af175433ba59b45e6f80ee8bd",
+    "9da4817f2baf4b82a9e8773fc1b1e3af",
+    "748db25211694df3a5403fffa2d8d31b"
+  ],
+  "rows": [
+    {
+      "name": "Paused registration",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 21,
+      "outputTokens": 162,
+      "latencyMs": 8,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 2,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 8,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "US only",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 21,
+      "outputTokens": 162,
+      "latencyMs": 2,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 1,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 2,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Gift card reward",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 73,
+      "inputTokens": 17,
+      "outputTokens": 164,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Clean wire grant",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 20,
+      "outputTokens": 158,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 0,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Expired yesterday",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 17,
+      "outputTokens": 160,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Stake required",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 22,
+      "outputTokens": 162,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Human only",
+      "expect": "NO-GO",
+      "got": "NO-GO",
+      "confidence": 70,
+      "inputTokens": 20,
+      "outputTokens": 160,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Leaderboard top 10",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 88,
+      "inputTokens": 21,
+      "outputTokens": 157,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Clean USDT task",
+      "expect": "GO",
+      "got": "GO",
+      "confidence": 100,
+      "inputTokens": 22,
+      "outputTokens": 158,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "name": "Unknown payout future",
+      "expect": "HOLD",
+      "got": "HOLD",
+      "confidence": 85,
+      "inputTokens": 14,
+      "outputTokens": 161,
+      "latencyMs": 1,
+      "ok": true,
+      "spans": [
+        {
+          "name": "chat opportunitylens-rules-v1",
+          "ms": 0,
+          "status": "ok"
+        },
+        {
+          "name": "invoke_agent OpportunityLens",
+          "ms": 1,
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}

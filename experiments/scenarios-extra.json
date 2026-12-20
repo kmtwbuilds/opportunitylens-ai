@@ -1,0 +1,52 @@
+[
+ {
+  "name": "Paused registration",
+  "expect": "HOLD",
+  "text": "Registration paused. Deadline March 1, 2027. Reward $300 USDC worldwide. AI allowed."
+ },
+ {
+  "name": "US only",
+  "expect": "NO-GO",
+  "text": "Deadline March 1, 2027. Reward $300 PayPal. Open to US residents only. AI allowed."
+ },
+ {
+  "name": "Gift card reward",
+  "expect": "HOLD",
+  "text": "Deadline March 1, 2027. Win a $500 gift card worldwide. AI allowed."
+ },
+ {
+  "name": "Clean wire grant",
+  "expect": "GO",
+  "text": "Deadline May 1, 2027. Grant $1500 worldwide, wire transfer, AI-assisted allowed."
+ },
+ {
+  "name": "Expired yesterday",
+  "expect": "NO-GO",
+  "text": "Deadline December 19, 2026. Prize $100 worldwide. AI allowed. USDC."
+ },
+ {
+  "name": "Stake required",
+  "expect": "HOLD",
+  "text": "Deadline March 1, 2027. Reward $200 USDT worldwide. Stake 50 USDT to enter. AI allowed."
+ },
+ {
+  "name": "Human only",
+  "expect": "NO-GO",
+  "text": "Deadline March 1, 2027. Prize $400 worldwide. Human only submissions. PayPal."
+ },
+ {
+  "name": "Leaderboard top 10",
+  "expect": "HOLD",
+  "text": "Deadline March 1, 2027. Leaderboard top 10 share $1000 worldwide. AI allowed. USDC."
+ },
+ {
+  "name": "Clean USDT task",
+  "expect": "GO",
+  "text": "Deadline June 1, 2027. Pay $120 USDT worldwide on acceptance. AI-assisted work allowed."
+ },
+ {
+  "name": "Unknown payout future",
+  "expect": "HOLD",
+  "text": "Deadline June 1, 2027. Prize $800 worldwide. AI allowed."
+ }
+]

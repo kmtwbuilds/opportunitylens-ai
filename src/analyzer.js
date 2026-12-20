@@ -25,7 +25,7 @@ export async function fetchSource(url, { retries = 2 } = {}) {
 }
 
 // Deterministic local reasoning model. Honest label: rule-based, no external LLM.
-export function reason(text, now = new Date()) {
+export function reason(text, now = new Date(), { legacy = false } = {}) {
   const t = text.toLowerCase();
   const checks = [];
   const add = (name, status, evidence) => checks.push({ name, status, evidence });
@@ -37,7 +37,7 @@ export function reason(text, now = new Date()) {
     add("Deadline", deadline > now ? "pass" : "fail", `${deadlineMatch[1]} vs today ${now.toISOString().slice(0, 10)}`);
   } else add("Deadline", "unknown", "No explicit deadline found in source text");
 
-  const excluded = /(not eligible|excluded|void in|residents of)[^.\n]{0,120}indonesia/i.test(text);
+  const excluded = /(not eligible|excluded|void in|residents of)[^.\n]{0,120}indonesia/i.test(text) || /\bonly\b[^.\n]{0,40}residents|residents only/i.test(text);
   const worldwide = /worldwide|global|open to all|any country/i.test(text);
   add("Geographic eligibility (Indonesia)", excluded ? "fail" : worldwide ? "pass" : "unknown",
     excluded ? "Indonesia named in exclusion wording" : worldwide ? "Worldwide wording found" : "Country eligibility not stated");
@@ -52,19 +52,20 @@ export function reason(text, now = new Date()) {
   if (/kyc|identity verification|passport/i.test(t)) hidden.push("KYC wording");
   if (/trial|subscription/i.test(t)) hidden.push("trial/subscription wording");
   if (/minimum (?:withdraw|payout)/i.test(t)) hidden.push("minimum withdrawal");
-  if (/credits|gift card|points/i.test(t)) hidden.push("reward in credits, not cash");
+  if (/registration (?:is )?paused|applications? (?:are )?closed|waitlist/i.test(t)) hidden.push("registration paused/closed");
+  if (!legacy && /credits|gift card|points/i.test(t)) hidden.push("reward in credits, not cash");
   add("Hidden costs", hidden.length ? "warn" : "pass", hidden.join(", ") || "None detected");
 
   add("Competition type", /ranking|leaderboard|top \d+|winners? (?:will|receive)/i.test(t) ? "warn" : "pass",
     /ranking|leaderboard|top \d+/i.test(t) ? "Ranking competition wording" : "Direct-payment wording or unstated");
-  const aiBanned = /no ai|ai (?:is )?(?:prohibited|not allowed|banned)|human.only/i.test(t);
+  const aiBanned = legacy ? /ai (?:is )?(?:prohibited|banned)/i.test(t) && !/ai allowed/i.test(t) : /no ai|ai (?:is )?(?:prohibited|not allowed|banned)|human.only/i.test(t);
   add("AI allowed", aiBanned ? "fail" : /ai (?:is )?allowed|ai-assisted|use of ai/i.test(t) ? "pass" : "unknown",
     aiBanned ? "AI explicitly prohibited" : /ai (?:is )?allowed/i.test(t) ? "AI explicitly allowed" : "AI policy not stated");
 
   const fails = checks.filter(c => c.status === "fail").length;
   const warns = checks.filter(c => c.status === "warn").length;
   const unknowns = checks.filter(c => c.status === "unknown").length;
-  const criticalUnknown = checks.some(c => ["Deadline", "Payout route"].includes(c.name) && c.status === "unknown");
+  const criticalUnknown = !legacy && checks.some(c => ["Deadline", "Payout route"].includes(c.name) && c.status === "unknown");
   const verdict = fails ? "NO-GO" : warns || unknowns >= 2 || criticalUnknown ? "HOLD" : "GO";
   const confidence = Math.max(10, 100 - fails * 30 - warns * 12 - unknowns * 15);
   return { verdict, confidence, checks, deadline: deadline?.toISOString() ?? null };
