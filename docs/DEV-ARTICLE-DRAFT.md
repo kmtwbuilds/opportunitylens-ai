@@ -11,9 +11,9 @@ opportunities from their official URL. It fetches the source, then checks
 deadline, geographic eligibility, reward, payout route, hidden costs
 (deposits, KYC gates, credits-as-reward, minimum withdrawals), competition
 type and AI policy, and returns a GO / HOLD / NO-GO verdict with a confidence
-score and evidence for every check. The reasoning model is a deterministic
-local rule engine, honestly labelled in its spans; the agent harness around
-it (fetch tool, retries, caching, verdict) is what Sentry traces.
+score and evidence for every check. Reasoning is a real Gemini model
+(free tier): the model decides to call the fetch tool, reads the official
+source, and returns the verdict.
 
 ## Demo
 [TODO after approval: demo video link + working link]
@@ -23,17 +23,20 @@ it (fetch tool, retries, caching, verdict) is what Sentry traces.
 
 ## How I Traced My Agent with Sentry
 Manual `gen_ai` spans with @sentry/node: `invoke_agent OpportunityLens`
-wraps `execute_tool fetch_official_source` and `chat
-opportunitylens-rules-v1`, carrying token usage, latency and error types.
+wraps real `chat gemini-flash-lite-latest` provider calls and
+`execute_tool fetch_official_source`, carrying provider-reported token
+usage, latency and error types. An earlier build traced a local rule
+engine as if it were a model; I audited it, replaced it with real LLM
+calls, and documented the audit in docs/AUDIT-LLM.md.
 `sendDefaultPii: false` plus an attribute scrubber keep credentials and
 personal data out of telemetry.
-Live traces were sent on 2026-12-20 to the opportunitylens-ai project across baseline, fixed, extra and extra-fixed environments; trace IDs are recorded in experiments/results-*-traced.json. [TODO: attach real dashboard screenshots taken from the Sentry UI]
+Live real-LLM traces were sent on 2026-12-20 (environment=llm-real); trace IDs are recorded in experiments/results-llm.json. Example: ffd876c65fb64260b8c91b66e83596c3 (chat 1304ms, tool fetch 856ms, chat 1571ms, 2467/251 provider tokens). [TODO: attach real dashboard screenshots taken from the Sentry UI]
 
 ## What the Traces Showed
 1. Performance: one fetch + one model span per analysis; duplicate URLs hit
    an in-memory cache (1 fetch, 1 cache hit in the experiment), so no
-   repeated token spend on identical sources. Inference cost is $0 (local
-   model); token counts are chars/4 estimates, labelled as estimates.
+   repeated token spend on identical sources. Token counts come from the
+   Gemini provider response on the free tier.
 2. What went wrong: in a 20-scenario evaluation the agent scored 16/20.
    "No AI allowed" was read as AI-allowed, credits-as-reward passed as cash,
    and unknown deadline/payout still produced GO.

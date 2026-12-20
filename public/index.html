@@ -14,7 +14,7 @@ table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px so
 async function run(){const out=document.getElementById('out');out.innerHTML='<div class=card>Analyzing…</div>';
 const r=await fetch('/api/analyze',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({url:document.getElementById('url').value})});
 const d=await r.json();if(d.error){out.innerHTML='<div class=card>'+d.error+'</div>';return}
-out.innerHTML=`<div class=card><h2 class="${d.verdict}">${d.verdict}</h2><p>Confidence ${d.confidence}% · tokens in ${d.tokens.input} / out ${d.tokens.output} (estimated) · cost $${d.costUsd}</p>
+out.innerHTML=`<div class=card><h2 class="${d.verdict}">${d.verdict}</h2><p>Confidence ${d.confidence}% · model ${d.model} · provider tokens in ${d.tokens.input} / out ${d.tokens.output} · ${d.modelCalls} model calls · ${d.toolCalls} tool calls</p>
 <table>${d.checks.map(c=>`<tr><td>${c.name}</td><td>${c.status}</td><td>${c.evidence}</td></tr>`).join('')}</table>
 <h3>Agent trace</h3><pre>${d.traces.map(t=>`${t.name} — ${t.ms}ms ${t.status}`).join('\n')}</pre></div>`}
 </script></body></html>

@@ -51,21 +51,25 @@ export const invokeAgent = (fn) =>
 export const toolSpan = (tool, fn) =>
   agentSpan(`execute_tool ${tool}`, { "gen_ai.operation.name": "execute_tool", "gen_ai.tool.name": tool }, fn);
 
-export async function modelSpan(model, inputText, fn) {
-  // Token estimate: chars/4 heuristic, labelled as estimate in output.
-  const inputTokens = Math.ceil(inputText.length / 4);
-  const out = await agentSpan(`chat ${model}`, {
+// Wraps a REAL provider chat call. fn must return
+// { message, usage: {inputTokens, outputTokens}, responseModel, finishReason }
+// with usage taken from the provider response. No token estimation here.
+export async function modelSpan(model, provider, fn) {
+  return agentSpan(`chat ${model}`, {
     "gen_ai.operation.name": "chat",
-    "gen_ai.provider.name": "local",
+    "gen_ai.provider.name": provider,
     "gen_ai.request.model": model,
-    "gen_ai.usage.input_tokens": inputTokens,
   }, async (span) => {
-    const result = await fn();
-    const outputTokens = Math.ceil(JSON.stringify(result).length / 4);
-    if (span) span.setAttributes({ "gen_ai.usage.output_tokens": outputTokens, "gen_ai.response.model": model });
-    return { result, outputTokens };
+    const out = await fn();
+    if (span) {
+      const attrs = { "gen_ai.response.model": out.responseModel || model };
+      if (out.usage?.inputTokens != null) attrs["gen_ai.usage.input_tokens"] = out.usage.inputTokens;
+      if (out.usage?.outputTokens != null) attrs["gen_ai.usage.output_tokens"] = out.usage.outputTokens;
+      if (out.finishReason) attrs["gen_ai.response.finish_reasons"] = [out.finishReason];
+      span.setAttributes(attrs);
+    }
+    return out;
   });
-  return { ...out, inputTokens };
 }
 
 export const traceIds = [];

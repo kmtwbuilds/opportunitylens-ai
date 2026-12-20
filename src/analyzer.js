@@ -1,4 +1,5 @@
 import { invokeAgent, toolSpan, modelSpan, traceLog } from "./tracing.js";
+import { chatCompletion, LLM_MODEL, LLM_PROVIDER } from "./llm.js";
 
 const cache = new Map(); // url -> {text, at}; prevents duplicate fetches (wasted tokens)
 export const stats = { fetches: 0, cacheHits: 0, retries: 0 };
@@ -24,7 +25,9 @@ export async function fetchSource(url, { retries = 2 } = {}) {
   throw lastErr;
 }
 
-// Deterministic local reasoning model. Honest label: rule-based, no external LLM.
+// LEGACY deterministic rule engine, kept only as the Phase-4 experiment
+// baseline. It is NOT an LLM and is no longer used by analyze()/analyzeText(),
+// which call a real Gemini model (see runAgent below).
 export function reason(text, now = new Date(), { legacy = false } = {}) {
   const t = text.toLowerCase();
   const checks = [];
@@ -71,13 +74,96 @@ export function reason(text, now = new Date(), { legacy = false } = {}) {
   return { verdict, confidence, checks, deadline: deadline?.toISOString() ?? null };
 }
 
+const SYSTEM_PROMPT = `You are OpportunityLens, an agent that evaluates paid opportunities
+(jobs, competitions, grants, freelance) for a builder based in Indonesia.
+Use the fetch_official_source tool to read the official page before judging a URL.
+Evaluate: deadline validity, geographic eligibility for Indonesia, reward amount,
+payout route, hidden costs (entry fee, deposit, bond, KYC, trial, subscription,
+minimum withdrawal, credits instead of cash, paused/closed registration),
+competition type (direct payment vs ranking), and whether AI-assisted work is allowed.
+Verdict rules: NO-GO if a hard fail exists (expired, Indonesia excluded, AI banned,
+deposit/fee required). HOLD if key facts are unknown or warnings exist. GO only when
+deadline, eligibility, reward and payout are all evidenced.
+Reply with ONLY a JSON object, no markdown:
+{"verdict":"GO|HOLD|NO-GO","confidence":0-100,"deadline":"ISO date or null",
+"checks":[{"name":"...","status":"pass|warn|fail|unknown","evidence":"short quote or fact"}]}`;
+
+const TOOLS = [{
+  type: "function",
+  function: {
+    name: "fetch_official_source",
+    description: "Fetch and extract text from an official opportunity page URL",
+    parameters: { type: "object", properties: { url: { type: "string" } }, required: ["url"] },
+  },
+}];
+
+function parseVerdict(content) {
+  const match = String(content || "").match(/\{[\s\S]*\}/);
+  if (!match) throw new Error("LLM reply contained no JSON verdict");
+  const parsed = JSON.parse(match[0]);
+  if (!["GO", "HOLD", "NO-GO"].includes(parsed.verdict)) throw new Error(`Invalid verdict: ${parsed.verdict}`);
+  return {
+    verdict: parsed.verdict,
+    confidence: Math.max(0, Math.min(100, Number(parsed.confidence) || 0)),
+    deadline: parsed.deadline ?? null,
+    checks: Array.isArray(parsed.checks) ? parsed.checks : [],
+  };
+}
+
+// Real agent loop: LLM decides tool calls, tools execute, LLM produces verdict.
+// Every chat span wraps an actual Gemini API call with provider-reported usage.
+async function runAgent(userPrompt, { allowTools = true } = {}) {
+  const messages = [
+    { role: "system", content: SYSTEM_PROMPT },
+    { role: "user", content: userPrompt },
+  ];
+  const totals = { input: 0, output: 0, modelCalls: 0, toolCalls: 0 };
+  for (let step = 0; step < 4; step++) {
+    const out = await modelSpan(LLM_MODEL, LLM_PROVIDER, () =>
+      chatCompletion(messages, allowTools ? TOOLS : undefined));
+    totals.modelCalls++;
+    totals.input += out.usage.inputTokens ?? 0;
+    totals.output += out.usage.outputTokens ?? 0;
+    const toolCalls = out.message.tool_calls || [];
+    if (!toolCalls.length) {
+      return { ...parseVerdict(out.message.content), totals };
+    }
+    messages.push(out.message);
+    for (const call of toolCalls) {
+      totals.toolCalls++;
+      const args = JSON.parse(call.function.arguments || "{}");
+      const text = await toolSpan(call.function.name, async () => {
+        if (call.function.name !== "fetch_official_source") throw new Error(`Unknown tool ${call.function.name}`);
+        return fetchSource(args.url);
+      });
+      messages.push({ role: "tool", tool_call_id: call.id, content: text.slice(0, 12000) });
+    }
+  }
+  throw new Error("Agent exceeded 4 steps without a verdict");
+}
+
 export async function analyze(url) {
   traceLog.length = 0;
   return invokeAgent(async () => {
-    const text = await toolSpan("fetch_official_source", () => fetchSource(url));
-    const { result, inputTokens, outputTokens } = await modelSpan("opportunitylens-rules-v1", text, async () => reason(text));
-    return { url, ...result, tokens: { input: inputTokens, output: outputTokens, estimated: true },
-      costUsd: 0, costNote: "Local rule model: $0 inference. Token counts are chars/4 estimates.",
+    const { totals, ...result } = await runAgent(
+      `Evaluate this opportunity for an Indonesia-based builder. Fetch the official source first: ${url}`);
+    return { url, ...result, model: LLM_MODEL,
+      tokens: { input: totals.input, output: totals.output, estimated: false },
+      modelCalls: totals.modelCalls, toolCalls: totals.toolCalls,
+      costNote: "Gemini free tier; token usage reported by provider.",
+      traces: [...traceLog] };
+  });
+}
+
+export async function analyzeText(text) {
+  traceLog.length = 0;
+  return invokeAgent(async () => {
+    const { totals, ...result } = await runAgent(
+      `Evaluate this opportunity listing text for an Indonesia-based builder:\n\n${text}`,
+      { allowTools: false });
+    return { ...result, model: LLM_MODEL,
+      tokens: { input: totals.input, output: totals.output, estimated: false },
+      modelCalls: totals.modelCalls, toolCalls: totals.toolCalls,
       traces: [...traceLog] };
   });
 }

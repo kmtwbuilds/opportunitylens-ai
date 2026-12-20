@@ -1,16 +1,16 @@
 import { readFile, writeFile } from "node:fs/promises";
 import { reason, fetchSource, stats } from "../src/analyzer.js";
-import { invokeAgent, toolSpan, modelSpan, traceLog } from "../src/tracing.js";
+import { invokeAgent, toolSpan, agentSpan, traceLog } from "../src/tracing.js";
 
 const scenarios = JSON.parse(await readFile(new URL("./scenarios.json", import.meta.url)));
 const now = new Date("2026-12-20T00:00:00Z");
 let pass = 0; const rows = [];
 for (const s of scenarios) {
   traceLog.length = 0;
-  const { result, inputTokens, outputTokens } = await invokeAgent(async () =>
-    modelSpan("opportunitylens-rules-v1", s.text, async () => reason(s.text, now)));
+  const result = await invokeAgent(async () =>
+    agentSpan("legacy_rules_evaluate", {}, async () => reason(s.text, now)));
   const ok = result.verdict === s.expect; if (ok) pass++;
-  rows.push({ name: s.name, expect: s.expect, got: result.verdict, confidence: result.confidence, inputTokens, outputTokens, ok });
+  rows.push({ name: s.name, expect: s.expect, got: result.verdict, confidence: result.confidence, ok });
 }
 // Duplicate-fetch check: same URL twice should hit cache the second time.
 const url = "https://dev.to/challenges/sentry-2026-12-02";

@@ -23,3 +23,11 @@ Error Monitoring + Tracing), DSN supplied via SENTRY_DSN env only.
 - Fixes: paused/closed registration flagged as hidden cost; explicit residents-only restriction fails geographic eligibility.
 - environment=extra-fixed: 10/10, 195 / 1604 tokens, traces in experiments/results-extra-traced.json
 Unit tests 3/3 after fixes.
+
+## Real-LLM run (2026-12-20, environment=llm-real)
+After the honest audit in docs/AUDIT-LLM.md, the agent loop was rebuilt on
+real Gemini calls. Official challenge URL: 2 model calls + 1 executed
+fetch tool call, provider tokens 2467/251, verdict GO, trace
+ffd876c65fb64260b8c91b66e83596c3. Three listing cases: NO-GO, NO-GO, GO.
+Data: experiments/results-llm.json. Earlier baseline/fixed numbers above
+were the legacy rule engine with estimated tokens, kept as baseline only.

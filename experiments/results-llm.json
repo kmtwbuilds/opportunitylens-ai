@@ -1,0 +1,124 @@
+{
+  "date": "2026-12-20T04:46:51.178Z",
+  "model": "gemini-flash-lite-latest",
+  "sentryEnabled": true,
+  "flushed": true,
+  "environment": "llm-real",
+  "totalLatencyMs": 8664,
+  "fetchStats": {
+    "fetches": 1,
+    "cacheHits": 0,
+    "retries": 0
+  },
+  "traceIds": [
+    "ffd876c65fb64260b8c91b66e83596c3",
+    "693452985fb34e6694cbc5237c41fa6a",
+    "699266d8534b4394a72c1750f9cab3d5",
+    "25df767c8db4427e9c145d31d76f93f5"
+  ],
+  "rows": [
+    {
+      "case": "official Sentry challenge URL (tool fetch)",
+      "verdict": "GO",
+      "confidence": 90,
+      "tokens": {
+        "input": 2467,
+        "output": 251,
+        "estimated": false
+      },
+      "modelCalls": 2,
+      "toolCalls": 1,
+      "traces": [
+        {
+          "name": "chat gemini-flash-lite-latest",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "google",
+          "gen_ai.request.model": "gemini-flash-lite-latest",
+          "ms": 1304,
+          "status": "ok"
+        },
+        {
+          "name": "execute_tool fetch_official_source",
+          "gen_ai.operation.name": "execute_tool",
+          "gen_ai.tool.name": "fetch_official_source",
+          "ms": 856,
+          "status": "ok"
+        },
+        {
+          "name": "chat gemini-flash-lite-latest",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "google",
+          "gen_ai.request.model": "gemini-flash-lite-latest",
+          "ms": 1571,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "expired + deposit",
+      "verdict": "NO-GO",
+      "confidence": 100,
+      "tokens": {
+        "input": 281,
+        "output": 122,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "traces": [
+        {
+          "name": "chat gemini-flash-lite-latest",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "google",
+          "gen_ai.request.model": "gemini-flash-lite-latest",
+          "ms": 1298,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "credits reward",
+      "verdict": "NO-GO",
+      "confidence": 100,
+      "tokens": {
+        "input": 283,
+        "output": 153,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "traces": [
+        {
+          "name": "chat gemini-flash-lite-latest",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "google",
+          "gen_ai.request.model": "gemini-flash-lite-latest",
+          "ms": 1445,
+          "status": "ok"
+        }
+      ]
+    },
+    {
+      "case": "clean direct job",
+      "verdict": "GO",
+      "confidence": 100,
+      "tokens": {
+        "input": 290,
+        "output": 156,
+        "estimated": false
+      },
+      "modelCalls": 1,
+      "toolCalls": 0,
+      "traces": [
+        {
+          "name": "chat gemini-flash-lite-latest",
+          "gen_ai.operation.name": "chat",
+          "gen_ai.provider.name": "google",
+          "gen_ai.request.model": "gemini-flash-lite-latest",
+          "ms": 1673,
+          "status": "ok"
+        }
+      ]
+    }
+  ]
+}
