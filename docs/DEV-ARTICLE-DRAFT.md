@@ -1,5 +1,5 @@
 ---
-title: OpportunityLens AI: Tracing an Agent That Says NO-GO
+title: "18/40 to 39/40: Debugging an AI Opportunity Agent with Sentry Traces"
 published: false
 tags: devchallenge, sentrychallenge
 ---
@@ -79,7 +79,18 @@ guessed.
 
 One miss remains, documented rather than overfitted away: the
 ranking-competition scenario (top-3 winners) still returns GO despite the
-explicit HOLD rule (trace `594e5ce799b044b5b82308b8f167f040`).
+explicit HOLD rule (trace `594e5ce799b044b5b82308b8f167f040`). The trace
+shows why: the model's own Competition Type check is `warn`, but its final
+verdict ignored that warning — a verdict-aggregation inconsistency, not a
+detection failure, and there is no deterministic guard yet that downgrades
+GO when a warn check exists.
+
+Honesty about the 39/40: the fixes were derived from the before-run misses
+across all 40 scenarios, so that number is a regression result on a tuning
+set, not held-out generalization. The held-out check came after freezing
+the prompt: 10 brand-new blind scenarios, run once, no prompt changes
+afterward — 10/10, p50 1540ms, p95 2335ms, 4862/1484 provider tokens,
+0 errors (environment `blind-test-2026-12-20`).
 
 An earlier legacy experiment is kept separate in the repo: a deterministic
 regex baseline (20 scenarios, 16/20 → 20/20, estimated tokens) that
@@ -87,9 +98,13 @@ exposed "No AI allowed" being read as AI-allowed and credits passing as
 cash. It is labelled baseline-only everywhere it appears.
 
 ## Traces and Screenshots
-[TODO: real Sentry dashboard screenshots — AI Agents view and trace
-waterfall for environments final-validation-before / -after / -demo.
-Must be taken from the Sentry UI; not fabricated.]
+[TODO screenshots from the Sentry UI, not fabricated: (1) AI Agents
+overview, environment final-validation-after; (2) waterfall
+12bafd5e55974af39ca6e732667877cc (before, expired listing wrongly GO);
+(3) waterfall 594e5ce799b044b5b82308b8f167f040 (after, remaining ranking
+miss); (4) waterfall 7f9331744458490d919db3770b5d9104 (blind leaderboard,
+HOLD correct); (5) URL run with tool execution, environment
+final-validation-demo or llm-real trace ffd876c65fb64260b8c91b66e83596c3.]
 
 ## Bonus
 - **Wasted tokens:** duplicate URLs hit an in-memory source cache

@@ -33,5 +33,6 @@ locally; with it, traces appear in Sentry Dashboards → AI Agents.
 - Legacy regex baseline: 20 scenarios, 16/20 → 20/20 (estimated tokens,
   baseline only). Final validation on real Gemini: 40 scenarios,
   18/40 → 39/40 after date-injection + explicit verdict-policy fixes;
-  latency p50 1431ms / p95 2067ms, provider tokens 19250/5962, 0 errors
-  (see docs/EXPERIMENT.md and docs/FINAL-VALIDATION.md).
+  latency p50 1431ms / p95 2067ms, provider tokens 19250/5962, 0 errors.
+  39/40 is a tuning-set regression; held-out blind test after freezing the
+  prompt: 10/10 (see docs/COMPETITION-READINESS.md).
